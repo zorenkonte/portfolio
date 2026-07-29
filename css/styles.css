@@ -619,60 +619,6 @@ ul {
 }
 
 /* ==========================================================================
-   Timeline (awards)
-   ========================================================================== */
-
-.timeline {
-	margin: 0 0 1rem 1rem;
-	padding-left: 0;
-	border-left: 1px solid hsl(var(--border));
-}
-
-.timeline > li + li {
-	border-top: 1px dashed hsl(var(--border));
-}
-
-/* margin-left + the marker's left:-4rem centre the 3rem avatar on the border. */
-.timeline-item {
-	position: relative;
-	margin-left: 2.5rem;
-	padding: 1rem 0;
-}
-
-.timeline-item__marker {
-	position: absolute;
-	left: -4rem;
-	top: 0.5rem;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	border-radius: 9999px;
-	background-color: hsl(var(--background));
-}
-
-.timeline-item__body {
-	display: flex;
-	flex-direction: column;
-	gap: 0.25rem;
-}
-
-.timeline-item__dates {
-	font-size: 0.75rem;
-	color: hsl(var(--muted-foreground));
-}
-
-.timeline-item__title {
-	font-size: 1rem;
-	font-weight: 600;
-	line-height: 1.2;
-}
-
-.timeline-item__issuer {
-	font-size: 0.875rem;
-	color: hsl(var(--muted-foreground));
-}
-
-/* ==========================================================================
    Skills
    ========================================================================== */
 

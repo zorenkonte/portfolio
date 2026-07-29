@@ -335,15 +335,15 @@ window.DATA = {
 		}
 	],
 
+	// Rendered with the same card as work and education, so it stays compact.
 	awards: [
 		{
 			title: 'BIG IDEA AWARD',
-			dates: '12/2022',
 			issuer: 'Tigergraphics Inc.',
-			image: '',
-			descriptionHtml:
-				'<p>&ldquo;A Tiger whose new idea contributed to the improved quality output and production efficiency of the company.&rdquo;</p>',
-			links: []
+			dates: 'December 2022',
+			logoUrl: 'assets/logos/tigergraphics.png',
+			citation:
+				'“A Tiger whose new idea contributed to the improved quality output and production efficiency of the company.”'
 		}
 	]
 };

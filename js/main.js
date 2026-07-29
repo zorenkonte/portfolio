@@ -138,8 +138,9 @@
 
 			fillAvatar(frag.querySelector('[data-logo]'), item.logoUrl, item.company);
 			frag.querySelector('[data-company]').textContent = item.company || '';
+			// dateLabel is for entries that are a single point in time, like awards.
 			frag.querySelector('[data-dates]').textContent =
-				(item.start || '') + ' - ' + (item.end || 'Present');
+				item.dateLabel || (item.start || '') + ' - ' + (item.end || 'Present');
 
 			var role = frag.querySelector('[data-role]');
 			if (item.title) role.textContent = item.title;
@@ -302,28 +303,22 @@
 		if (count) count.textContent = String(all.length);
 	}
 
+	/*
+	 * Awards share the resume card. One award in a full-width section with its own
+	 * headline and a single-node timeline looked like content had failed to load,
+	 * so it now sits at the same weight as Skills. The citation goes in the
+	 * subtitle slot rather than behind a click, since it is one sentence.
+	 */
 	function renderAwards() {
-		var target = $('[data-awards]');
-		var tpl = $('#tpl-timeline-item');
-		if (!target || !tpl || !DATA.awards) return;
-
-		var intro = $('[data-awards-intro]');
-		if (intro) {
-			intro.textContent = 'Work that made a real difference to the teams around me.';
-		}
-
-		DATA.awards.forEach(function (award) {
-			var frag = tpl.content.cloneNode(true);
-			fillAvatar(frag.querySelector('[data-logo]'), award.image, award.title);
-			frag.querySelector('[data-dates]').textContent = award.dates || '';
-			frag.querySelector('[data-title]').textContent = award.title;
-
-			var issuer = frag.querySelector('[data-issuer]');
-			if (award.issuer) issuer.textContent = award.issuer;
-			else issuer.remove();
-
-			frag.querySelector('[data-desc]').innerHTML = award.descriptionHtml || '';
-			target.appendChild(frag);
+		renderResumeCards($('[data-awards]'), DATA.awards, function (award) {
+			return {
+				company: award.title,
+				title: award.issuer,
+				subtitle: award.citation,
+				logoUrl: award.logoUrl,
+				dateLabel: award.dates,
+				badges: []
+			};
 		});
 	}
 
