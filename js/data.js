@@ -29,11 +29,11 @@ window.DATA = {
 
 	// Short version — hero subtitle, <meta description>, social cards.
 	description:
-		'Full stack developer with 5 years of experience building responsive websites and complex web applications.',
+		'Full stack developer with 7 years of experience building responsive websites and complex web applications.',
 
 	// Long version — the About section.
 	summaryHtml:
-		"<p>As a full stack developer with 5 years of experience, I have a proven track record of creating responsive websites and building complex web applications. I possess expertise in both client-side and server-side programming, with a focus on delivering clean, efficient code. I'm always up-to-date with the latest technologies and am dedicated to staying ahead of the curve in a fast-paced industry.</p>",
+		"<p>As a full stack developer with 7 years of experience, I have a proven track record of creating responsive websites and building complex web applications. I possess expertise in both client-side and server-side programming, with a focus on delivering clean, efficient code. I'm always up-to-date with the latest technologies and am dedicated to staying ahead of the curve in a fast-paced industry.</p>",
 
 	skills: [
 		'PostgreSQL',
@@ -145,7 +145,7 @@ window.DATA = {
 			dates: 'Jul 2026 - Present',
 			active: true,
 			descriptionHtml:
-				'<p>A 2FA authenticator that lives in your terminal. Generates TOTP, HOTP, and Steam Guard codes with per-second countdowns from a vault encrypted with <strong>Argon2id + XChaCha20-Poly1305</strong> — nothing is ever written in plain text. Imports from the apps people already use: Google Authenticator transfer QRs, Aegis, 2FAS, Bitwarden, and 1Password exports, including the password-encrypted ones, plus QR codes decoded straight from a screenshot. Copies via the native clipboard, falling back to OSC52 so it still works over SSH.</p>',
+				'<p>Keeps your login codes on your computer instead of your phone, so signing in is one keystroke away. Bring your accounts over from Google Authenticator, Aegis, 2FAS, Bitwarden, or 1Password — even from a photo of a setup QR code — and everything stays locked behind a single password.</p>',
 			technologies: ['Go', 'Bubble Tea', 'TUI', 'Cryptography'],
 			image: '',
 			links: [
@@ -162,7 +162,7 @@ window.DATA = {
 			dates: 'Jul 2026',
 			active: true,
 			descriptionHtml:
-				'<p>A jeepney fare calculator for Filipino commuters, built with Kotlin Multiplatform for both Android and iOS. Computes fares straight from the official LTFRB matrix — tap your <em>sakayan</em> and <em>babaan</em> on a MapLibre map (or type the distance when there is no signal), count Regular / Estudyante / Senior / PWD passengers, and get an itemized breakdown so overcharging is easy to spot. All fare logic is pure functions in <strong>commonMain</strong>, unit-tested and shared unchanged between platforms.</p>',
+				'<p>Tells jeepney passengers what their fare should actually be. Tap where you got on and off, say who is riding — student, senior, or PWD — and it works out the fare from the official government rate table with the discounts already applied, so overcharging is easy to spot. No signal? Type the distance instead. Works on Android and iPhone.</p>',
 			technologies: [
 				'Kotlin Multiplatform',
 				'Compose Multiplatform',
@@ -186,7 +186,7 @@ window.DATA = {
 			dates: 'Jul 2026 - Present',
 			active: true,
 			descriptionHtml:
-				'<p>Hand-crafted portfolio pages, where each one is designed around what its owner does — a QA analyst gets a test report, a front-end developer gets source code, a Salesforce developer gets a CRM record. No shared template between them. Three portfolios shipped so far.</p>',
+				'<p>Portfolio pages built one at a time, each shaped around what the person actually does for a living rather than poured into the same template. A QA analyst gets a page that reads like a test report; a developer gets one that reads like source code. Three people have theirs so far.</p>',
 			technologies: ['HTML/CSS/JavaScript', 'GitHub Pages'],
 			image: 'assets/projects/porpolyo.png',
 			links: [
@@ -208,7 +208,7 @@ window.DATA = {
 			dates: 'Jul 2026',
 			active: true,
 			descriptionHtml:
-				'<p>A native Android app that reads the SMS and MMS stored on your device and exports them to JSON, CSV, or a self-contained HTML page you save yourself. It reads every box — including <strong>failed and queued</strong> messages, which most backup tools miss — and has no network code at all: messages are formatted on-device and written wherever you point the file picker.</p>',
+				'<p>Saves the text messages on your phone to a file you keep. It catches the ones other backup apps skip — the messages that never made it out — and you can save everything or just one conversation, either as a spreadsheet or as a page that reads like a real chat. Nothing is ever uploaded anywhere.</p>',
 			technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'MVVM', 'Android'],
 			image: '',
 			links: [
@@ -225,7 +225,7 @@ window.DATA = {
 			dates: 'Jul 2026 - Present',
 			active: true,
 			descriptionHtml:
-				'<p>An append-only archive of my starred GitHub repositories, so a project I found useful stays findable even after it disappears. A GitHub Actions workflow snapshots the stars into <strong>stars.json</strong>; the page renders entirely in the browser from that file, with filtering by language and status (active or gone) and sorting by stars, recency, or name.</p>',
+				'<p>A running record of every project I have bookmarked on GitHub, so the useful ones stay findable even after someone deletes them. Search it, narrow it down by language, and see at a glance which ones have since vanished.</p>',
 			technologies: ['Python', 'GitHub Actions', 'HTML/CSS/JavaScript', 'GitHub Pages'],
 			image: 'assets/projects/stars.png',
 			links: [
@@ -247,9 +247,9 @@ window.DATA = {
 			dates: 'Jun 2026 - Jul 2026',
 			active: true,
 			descriptionHtml:
-				'<p>An Android wardrobe tracker with no account and no backend. Catalogue your clothes with photos and tags, log what you wear each day, manage laundry cycles, and see stats like most-worn items and cost per wear. Everything stays on the device.</p>',
+				'<p>Keeps track of the clothes you own. Log what you wore each day, see what is clean and what is still in the wash, and find out which things you actually reach for and what each one has cost you per wear. No account to sign up for, and nothing leaves your phone.</p>',
 			technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'Hilt', 'Android'],
-			image: '',
+			image: 'assets/projects/wardove.png',
 			links: [
 				{
 					type: 'Website',
@@ -269,7 +269,7 @@ window.DATA = {
 			dates: 'Mar 2026 - Jun 2026',
 			active: true,
 			descriptionHtml:
-				'<p>A browser annotation extension for drawing on top of any page — useful for demos, reviews, and screen shares. Four tools sit behind a single <code>ToolManager</code> so only one is ever active: a laser pointer with a self-decaying trail built from custom stroke-outline geometry on a <code>requestAnimationFrame</code> loop, freehand pen, click-and-drag shapes, and emoji stickers that auto-expire. Drawing happens on a full-screen SVG overlay; settings live in a Pinia store and persist through typed WXT storage, with per-tool shortcuts you can rebind from the popup.</p>',
+				'<p>Lets you draw on top of any website, which is handy for walking someone through a page or recording a demo. Point with a laser trail that fades behind you, sketch freehand, drag out shapes, or stamp emoji that disappear on their own. Each tool has its own keyboard shortcut, and Escape clears everything.</p>',
 			technologies: ['TypeScript', 'Vue 3', 'WXT', 'Pinia', 'Tailwind CSS', 'Chrome MV3'],
 			image: '',
 			links: [
@@ -286,7 +286,7 @@ window.DATA = {
 			dates: '2022 - Present',
 			active: true,
 			descriptionHtml:
-				'<p>An enterprise web app that integrated and streamlined operations across <strong>14 departments</strong> — sales, operations, design, printing, and installers. Gathered requirements from cross-functional teams and provided the technical guidance to keep every component working as one system.</p>',
+				'<p>One shared workspace for fourteen departments that used to each keep their own files — sales, operations, design, printing, and the installation crews. A job now moves from one team to the next inside the same system, so nobody has to walk over and ask where something stands.</p>',
 			technologies: ['VueJS Framework', 'Laravel Framework', 'PHP', 'MySQL Database', 'Git/GitHub'],
 			image: '',
 			links: [
@@ -303,7 +303,7 @@ window.DATA = {
 			dates: '2021 - 2022',
 			active: true,
 			descriptionHtml:
-				'<p>Inventory management with integrated accounting capabilities. Cut manual data entry and improved the accuracy of tracking and recording both product usage and financial data.</p>',
+				'<p>Tracks what is in stock and what it costs in the same place. Before this, both were typed up separately and rarely agreed; now what is on the shelf and what is on the books stay in step, with far less retyping.</p>',
 			technologies: ['Laravel Framework', 'PHP', 'MySQL Database', 'HTML/CSS/JavaScript'],
 			image: '',
 			links: []
@@ -314,7 +314,7 @@ window.DATA = {
 			dates: '2020 - 2021',
 			active: true,
 			descriptionHtml:
-				'<p>An internal portal where employees submit leave requests, update their schedules, file crunch requests, and check available leave balances — replacing a paper-and-spreadsheet process.</p>',
+				'<p>Where staff file leave requests, swap shifts, log overtime, and check how much leave they have left — all from their own screen, instead of filling in a form and carrying it to someone else&rsquo;s desk.</p>',
 			technologies: ['VueJS Framework', 'PHP', 'MySQL Database', 'HTML/CSS/JavaScript'],
 			image: 'assets/projects/employee-hub.png',
 			links: [

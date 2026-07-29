@@ -495,6 +495,53 @@ ul {
 	color: hsl(var(--muted-foreground));
 }
 
+/*
+ * Descriptions are clamped to a few lines so every card reads at the same
+ * height, then open on hover (or keyboard focus). Animating max-height rather
+ * than -webkit-line-clamp keeps the reveal smooth; --desc-lines x line-height
+ * is the collapsed height.
+ */
+.project-card__desc {
+	--desc-lines: 3;
+	position: relative;
+	max-height: calc(var(--desc-lines) * 1.5em);
+	overflow: hidden;
+	transition: max-height 400ms ease-out;
+}
+
+/* Fades the last clamped line so there's a hint there is more to read. */
+.project-card__desc::after {
+	content: '';
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	height: 1.5em;
+	background-image: linear-gradient(to bottom, transparent, hsl(var(--card)));
+	transition: opacity 200ms ease-out;
+	pointer-events: none;
+}
+
+.project-card:hover .project-card__desc,
+.project-card:focus-within .project-card__desc {
+	max-height: 28em;
+}
+
+.project-card:hover .project-card__desc::after,
+.project-card:focus-within .project-card__desc::after {
+	opacity: 0;
+}
+
+/* Touch devices have no hover, so never hide text behind one. */
+@media (hover: none) {
+	.project-card__desc {
+		max-height: none;
+	}
+
+	.project-card__desc::after {
+		display: none;
+	}
+}
+
 .project-card__tags {
 	display: flex;
 	flex-wrap: wrap;
@@ -790,6 +837,8 @@ ul {
 
 	.resume-card__chevron,
 	.project-card,
+	.project-card__desc,
+	.project-card__desc::after,
 	.theme-toggle__sun,
 	.theme-toggle__moon,
 	.tooltip {
