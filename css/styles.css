@@ -425,8 +425,10 @@ ul {
 	font-size: 0.75rem;
 }
 
+/* Role detail reads at full contrast — muted is for secondary copy. */
 .resume-card__desc-inner {
 	padding-top: 0.5rem;
+	color: hsl(var(--foreground));
 }
 
 /* ==========================================================================

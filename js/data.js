@@ -1,6 +1,6 @@
 /*
  * All site content lives here. This is the only file you need to edit to update
- * the portfolio — main.js renders everything from these two globals.
+ * the portfolio. main.js renders everything from these two globals.
  *
  * Plain <script> (not a module) on purpose, so index.html can be opened straight
  * from disk without a server.
@@ -27,13 +27,13 @@ window.DATA = {
 	 */
 	avatarUrl: 'assets/avatar.svg',
 
-	// Short version — hero subtitle, <meta description>, social cards.
+	// Short version: hero subtitle, <meta description>, social cards.
 	description:
 		'Full stack developer with 7 years of experience building responsive websites and complex web applications.',
 
-	// Long version — the About section.
+	// Long version: the About section.
 	summaryHtml:
-		"<p>As a full stack developer with 7 years of experience, I have a proven track record of creating responsive websites and building complex web applications. I possess expertise in both client-side and server-side programming, with a focus on delivering clean, efficient code. I'm always up-to-date with the latest technologies and am dedicated to staying ahead of the curve in a fast-paced industry.</p>",
+		'<p>I have spent seven years building web applications, front end and back end. Most of that work has been internal business systems, the kind people log into every day to get their job done. I care about code that stays clean enough for the next person to change without guessing. I pick up new tools when they earn their place, not because they are new.</p>',
 
 	skills: [
 		'PostgreSQL',
@@ -89,36 +89,28 @@ window.DATA = {
 		{
 			company: 'Tigergraphics Inc.',
 			href: '',
-			badges: ['San Juan City'],
+			badges: [],
 			location: 'San Juan City',
 			title: 'Programmer',
 			logoUrl: 'assets/logos/tigergraphics.png',
-			start: '07/2019',
+			start: 'July 2019',
 			end: 'Present',
 			subtitle: 'Print company specializing in high-quality wide-format prints.',
 			descriptionHtml:
-				'<ul>' +
-				'<li>Successfully deployed the employee hub, an internal portal that allows employees to submit leave requests, update their schedules, file crunch requests, and check their available leave balances.</li>' +
-				'<li>Implemented an inventory management system with integrated accounting capabilities, reducing manual data entry and increasing efficiency of tracking and recording product usage and financial data.</li>' +
-				'<li>Developed and implemented &ldquo;Jarvis&rdquo; an enterprise web app that integrated and streamlined operations across 14 departments, including sales, operations, design, printing, and installers. I collaborated with cross-functional teams to gather requirements, provide technical guidance, and ensure the seamless integration of all components.</li>' +
-				'</ul>'
+				'<p>I build and maintain the internal systems the company runs on. First was Employee Hub, a portal that took leave requests, shift changes, and overtime filing off paper. Then an inventory system with accounting built into it, which killed the duplicate data entry that kept stock counts and the books disagreeing. Most recently Jarvis, an enterprise web app covering 14 departments: sales, operations, design, printing, and installation. I sat down with each team to work out what they needed, then led the technical side of tying it all together.</p>'
 		},
 		{
 			company: 'Monarch Solutions and Technology Services One',
 			href: '',
-			badges: ['Quezon City'],
+			badges: [],
 			location: 'Quezon City',
 			title: 'Software Developer Intern',
 			logoUrl: 'assets/logos/monarch.png',
-			start: '02/2019',
-			end: '06/2019',
+			start: 'February 2019',
+			end: 'June 2019',
 			subtitle: 'Premier website developer creating effective website.',
 			descriptionHtml:
-				'<ul>' +
-				'<li>Worked with minimal supervision to study client requirements and business needs. Customized applications per client specifications and ensured seamless operation by addressing any errors that surfaced.</li>' +
-				'<li>Designed, developed, and implemented .NET-based desktop applications.</li>' +
-				'<li>Assisted in testing and debugging, noting flaws and rectifying them.</li>' +
-				'</ul>'
+				'<p>I designed and built .NET desktop applications for client work. Worked out what each client needed on my own, with little supervision, and built to their spec. I stayed with each one through testing and debugging to find the flaws and fix them.</p>'
 		}
 	],
 
@@ -134,8 +126,8 @@ window.DATA = {
 	],
 
 	/*
-	 * Project cards, newest first. This array is the single source of truth —
-	 * the homepage and projects.html both filter it rather than duplicating entries.
+	 * Project cards, newest first. This array is the single source of truth: the
+	 * homepage and projects.html both filter it rather than duplicating entries.
 	 *
 	 *   featured: true   shows the project on the homepage. Keep this to a handful.
 	 *                    Right now it marks the four that have real screenshots,
@@ -154,7 +146,7 @@ window.DATA = {
 			dates: 'Jul 2026 - Present',
 			active: true,
 			descriptionHtml:
-				'<p>Keeps your login codes on your computer instead of your phone, so signing in is one keystroke away. Bring your accounts over from Google Authenticator, Aegis, 2FAS, Bitwarden, or 1Password — even from a photo of a setup QR code — and everything stays locked behind a single password.</p>',
+				'<p>Keeps your login codes on your computer instead of your phone, so signing in is one keystroke away. Bring your accounts over from Google Authenticator, Aegis, 2FAS, Bitwarden, or 1Password. It will even read them off a photo of a setup QR code. Everything stays locked behind a single password.</p>',
 			technologies: ['Go', 'Bubble Tea', 'TUI', 'Cryptography'],
 			image: '',
 			links: [
@@ -171,7 +163,7 @@ window.DATA = {
 			dates: 'Jul 2026',
 			active: true,
 			descriptionHtml:
-				'<p>Tells jeepney passengers what their fare should actually be. Tap where you got on and off, say who is riding — student, senior, or PWD — and it works out the fare from the official government rate table with the discounts already applied, so overcharging is easy to spot. No signal? Type the distance instead. Works on Android and iPhone.</p>',
+				'<p>Tells jeepney passengers what their fare should actually be. Tap where you got on and off, say who is riding (student, senior, PWD), and it works out the fare from the official government rate table with the discounts already applied. Easy to spot when you are being overcharged. No signal? Type the distance instead. Runs on Android and iPhone.</p>',
 			technologies: [
 				'Kotlin Multiplatform',
 				'Compose Multiplatform',
@@ -180,7 +172,7 @@ window.DATA = {
 				'Android',
 				'iOS'
 			],
-			image: '',
+			image: 'assets/projects/pamasahe.png',
 			links: [
 				{
 					type: 'Source',
@@ -196,7 +188,7 @@ window.DATA = {
 			active: true,
 			featured: true,
 			descriptionHtml:
-				'<p>Portfolio pages built one at a time, each shaped around what the person actually does for a living rather than poured into the same template. A QA analyst gets a page that reads like a test report; a developer gets one that reads like source code. Three people have theirs so far.</p>',
+				'<p>Portfolio pages built one at a time, each shaped around what the person actually does for a living instead of dropped into the same template. A QA analyst gets a page that reads like a test report. A developer gets one that reads like source code. Three people have theirs so far.</p>',
 			technologies: ['HTML/CSS/JavaScript', 'GitHub Pages'],
 			image: 'assets/projects/porpolyo.png',
 			links: [
@@ -218,7 +210,7 @@ window.DATA = {
 			dates: 'Jul 2026',
 			active: true,
 			descriptionHtml:
-				'<p>Saves the text messages on your phone to a file you keep. It catches the ones other backup apps skip — the messages that never made it out — and you can save everything or just one conversation, either as a spreadsheet or as a page that reads like a real chat. Nothing is ever uploaded anywhere.</p>',
+				'<p>Saves the text messages on your phone to a file you keep. It catches the ones other backup apps skip, the messages that never made it out. Save everything or just one conversation, either as a spreadsheet or as a page that reads like a real chat. Nothing gets uploaded anywhere.</p>',
 			technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'MVVM', 'Android'],
 			image: '',
 			links: [
@@ -283,7 +275,7 @@ window.DATA = {
 			descriptionHtml:
 				'<p>Lets you draw on top of any website, which is handy for walking someone through a page or recording a demo. Point with a laser trail that fades behind you, sketch freehand, drag out shapes, or stamp emoji that disappear on their own. Each tool has its own keyboard shortcut, and Escape clears everything.</p>',
 			technologies: ['TypeScript', 'Vue 3', 'WXT', 'Pinia', 'Tailwind CSS', 'Chrome MV3'],
-			image: '',
+			image: 'assets/projects/visboard.png',
 			links: [
 				{
 					type: 'Source',
@@ -299,7 +291,7 @@ window.DATA = {
 			active: true,
 			group: 'work',
 			descriptionHtml:
-				'<p>One shared workspace for fourteen departments that used to each keep their own files — sales, operations, design, printing, and the installation crews. A job now moves from one team to the next inside the same system, so nobody has to walk over and ask where something stands.</p>',
+				'<p>One shared workspace for fourteen departments that each used to keep their own files: sales, operations, design, printing, and the installation crews. A job now moves from one team to the next inside the same system. Nobody has to walk over and ask where something stands.</p>',
 			technologies: ['VueJS Framework', 'Laravel Framework', 'PHP', 'MySQL Database', 'Git/GitHub'],
 			image: '',
 			links: [
@@ -330,7 +322,7 @@ window.DATA = {
 			featured: true,
 			group: 'work',
 			descriptionHtml:
-				'<p>Where staff file leave requests, swap shifts, log overtime, and check how much leave they have left — all from their own screen, instead of filling in a form and carrying it to someone else&rsquo;s desk.</p>',
+				'<p>Where staff file leave requests, swap shifts, log overtime, and check how much leave they have left. All from their own screen, instead of filling in a form and carrying it to someone else&rsquo;s desk.</p>',
 			technologies: ['VueJS Framework', 'PHP', 'MySQL Database', 'HTML/CSS/JavaScript'],
 			image: 'assets/projects/employee-hub.png',
 			links: [

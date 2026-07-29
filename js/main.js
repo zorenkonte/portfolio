@@ -3,7 +3,7 @@
  * scroll-in reveal, dock magnification, tooltips, theme toggle, expandable
  * resume cards.
  *
- * Classic script, no modules, no fetch — so the site works both from a plain
+ * Classic script, no modules, no fetch, so the site works both from a plain
  * file:// open and from a GitHub Pages subpath.
  *
  * One file serves index.html, blog.html and blog/*.html, so every render/init
@@ -16,7 +16,7 @@
 	var POSTS = window.POSTS || [];
 
 	if (!DATA) {
-		console.error('main.js: window.DATA is missing — is js/data.js loaded first?');
+		console.error('main.js: window.DATA is missing. Is js/data.js loaded first?');
 		return;
 	}
 
@@ -309,8 +309,7 @@
 
 		var intro = $('[data-awards-intro]');
 		if (intro) {
-			intro.textContent =
-				'Recognition I picked up along the way for work that made a measurable difference to the teams around me.';
+			intro.textContent = 'Work that made a real difference to the teams around me.';
 		}
 
 		DATA.awards.forEach(function (award) {
@@ -383,7 +382,7 @@
 
 		dock.appendChild(el('div', 'dock__separator'));
 
-		// Theme toggle — a button rather than a link, so it gets its own markup.
+		// Theme toggle: a button rather than a link, so it gets its own markup.
 		var item = el('div', 'dock__item');
 		var button = el('button', 'dock__btn');
 		button.type = 'button';
@@ -586,7 +585,7 @@
 			try {
 				localStorage.setItem('theme', isDark ? 'dark' : 'light');
 			} catch (e) {
-				/* storage blocked — theme still applies for this page view */
+				/* storage blocked, theme still applies for this page view */
 			}
 			applySocialIcons();
 		});
