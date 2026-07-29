@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Résumé PDFs are not published — anything committed to a GitHub Pages branch
+# is publicly downloadable even if nothing on the site links to it.
+*.pdf

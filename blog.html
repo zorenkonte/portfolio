@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" class="dark no-js">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<title>Blog — Renzo Bringino</title>
+		<meta name="description" content="Writing by Renzo Bringino on web development." />
+		<link rel="icon" href="assets/favicon.png" />
+		<meta property="og:title" content="Blog — Renzo Bringino" />
+		<meta property="og:type" content="website" />
+
+		<script>
+			(function () {
+				document.documentElement.classList.remove('no-js');
+				try {
+					if (localStorage.getItem('theme') === 'light') {
+						document.documentElement.classList.remove('dark');
+					}
+				} catch (e) {
+					/* localStorage unavailable */
+				}
+			})();
+		</script>
+
+		<link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+		<link rel="stylesheet" href="css/styles.css" />
+	</head>
+
+	<body data-root="">
+		<div class="page">
+			<main class="main">
+				<section>
+					<h1 class="blog-title blur-fade">Blog</h1>
+					<ul class="post-list" data-posts></ul>
+				</section>
+			</main>
+		</div>
+
+		<div class="dock-wrap">
+			<nav class="dock" data-dock aria-label="Site navigation and social links"></nav>
+		</div>
+
+		<script src="js/data.js" defer></script>
+		<script src="js/main.js" defer></script>
+	</body>
+</html>
