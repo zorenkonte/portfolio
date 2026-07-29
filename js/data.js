@@ -54,7 +54,7 @@ window.DATA = {
 	navbar: [
 		{ href: 'index.html', icon: 'home', label: 'Home' },
 		{ href: 'blog.html', icon: 'notebook', label: 'Blog' },
-		{ href: 'index.html#projects', icon: 'code', label: 'Projects' }
+		{ href: 'projects.html', icon: 'code', label: 'Projects' }
 	],
 
 	contact: {
@@ -134,9 +134,18 @@ window.DATA = {
 	],
 
 	/*
-	 * Project cards. `links` renders chips in the card footer — `icon` accepts
-	 * 'globe' or 'github'. An empty `image` falls back to a lettered gradient
-	 * tile; point `image` at a screenshot in assets/projects/ to use that instead.
+	 * Project cards, newest first. This array is the single source of truth —
+	 * the homepage and projects.html both filter it rather than duplicating entries.
+	 *
+	 *   featured: true   shows the project on the homepage. Keep this to a handful.
+	 *                    Right now it marks the four that have real screenshots,
+	 *                    since a card without one falls back to a plain lettered
+	 *                    tile. Screenshot 2fatui or Pamasahe and you can promote it
+	 *                    by adding this one key.
+	 *   group: 'work'    files it under "Work Systems" on projects.html. Anything
+	 *                    without the key is treated as a side project.
+	 *   links            chips in the card footer; `icon` accepts 'globe' or 'github'.
+	 *   image            screenshot in assets/projects/, or '' for the lettered tile.
 	 */
 	projects: [
 		{
@@ -185,6 +194,7 @@ window.DATA = {
 			href: 'https://zorenkonte.github.io/porpolyo/',
 			dates: 'Jul 2026 - Present',
 			active: true,
+			featured: true,
 			descriptionHtml:
 				'<p>Portfolio pages built one at a time, each shaped around what the person actually does for a living rather than poured into the same template. A QA analyst gets a page that reads like a test report; a developer gets one that reads like source code. Three people have theirs so far.</p>',
 			technologies: ['HTML/CSS/JavaScript', 'GitHub Pages'],
@@ -224,6 +234,7 @@ window.DATA = {
 			href: 'https://zorenkonte.github.io/stars/',
 			dates: 'Jul 2026 - Present',
 			active: true,
+			featured: true,
 			descriptionHtml:
 				'<p>A running record of every project I have bookmarked on GitHub, so the useful ones stay findable even after someone deletes them. Search it, narrow it down by language, and see at a glance which ones have since vanished.</p>',
 			technologies: ['Python', 'GitHub Actions', 'HTML/CSS/JavaScript', 'GitHub Pages'],
@@ -246,6 +257,7 @@ window.DATA = {
 			href: 'https://zorenkonte.github.io/wardove/',
 			dates: 'Jun 2026 - Jul 2026',
 			active: true,
+			featured: true,
 			descriptionHtml:
 				'<p>Keeps track of the clothes you own. Log what you wore each day, see what is clean and what is still in the wash, and find out which things you actually reach for and what each one has cost you per wear. No account to sign up for, and nothing leaves your phone.</p>',
 			technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room', 'Hilt', 'Android'],
@@ -285,6 +297,7 @@ window.DATA = {
 			href: 'https://monitor.tigergraphics.com.ph/',
 			dates: '2022 - Present',
 			active: true,
+			group: 'work',
 			descriptionHtml:
 				'<p>One shared workspace for fourteen departments that used to each keep their own files — sales, operations, design, printing, and the installation crews. A job now moves from one team to the next inside the same system, so nobody has to walk over and ask where something stands.</p>',
 			technologies: ['VueJS Framework', 'Laravel Framework', 'PHP', 'MySQL Database', 'Git/GitHub'],
@@ -302,6 +315,7 @@ window.DATA = {
 			href: '',
 			dates: '2021 - 2022',
 			active: true,
+			group: 'work',
 			descriptionHtml:
 				'<p>Tracks what is in stock and what it costs in the same place. Before this, both were typed up separately and rarely agreed; now what is on the shelf and what is on the books stay in step, with far less retyping.</p>',
 			technologies: ['Laravel Framework', 'PHP', 'MySQL Database', 'HTML/CSS/JavaScript'],
@@ -313,6 +327,8 @@ window.DATA = {
 			href: 'https://hub.tigergraphics.com.ph/',
 			dates: '2020 - 2021',
 			active: true,
+			featured: true,
+			group: 'work',
 			descriptionHtml:
 				'<p>Where staff file leave requests, swap shifts, log overtime, and check how much leave they have left — all from their own screen, instead of filling in a form and carrying it to someone else&rsquo;s desk.</p>',
 			technologies: ['VueJS Framework', 'PHP', 'MySQL Database', 'HTML/CSS/JavaScript'],

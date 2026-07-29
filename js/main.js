@@ -204,12 +204,17 @@
 		});
 	}
 
-	function renderProjects() {
-		var target = $('[data-projects]');
+	/**
+	 * Renders project cards into `selector`. Called once per grid: the homepage
+	 * passes only the featured projects, projects.html passes each group. Bails
+	 * when the container isn't on the current page.
+	 */
+	function renderProjects(selector, projects) {
+		var target = $(selector);
 		var tpl = $('#tpl-project-card');
-		if (!target || !tpl || !DATA.projects) return;
+		if (!target || !tpl || !projects || !projects.length) return;
 
-		DATA.projects.forEach(function (project, index) {
+		projects.forEach(function (project, index) {
 			var frag = tpl.content.cloneNode(true);
 			var wrapper = frag.querySelector('.blur-fade');
 			wrapper.style.setProperty('--delay', BLUR_FADE_DELAY * 1.5 + index * 0.05 + 's');
@@ -264,6 +269,37 @@
 
 			target.appendChild(frag);
 		});
+	}
+
+	/** Splits DATA.projects for the three grids across the two pages. */
+	function renderAllProjectGrids() {
+		var all = DATA.projects || [];
+
+		// Homepage: a small featured selection plus a link to the full list.
+		renderProjects(
+			'[data-projects]',
+			all.filter(function (p) {
+				return p.featured;
+			})
+		);
+
+		// projects.html: everything, split into side projects and work systems.
+		renderProjects(
+			'[data-projects-side]',
+			all.filter(function (p) {
+				return p.group !== 'work';
+			})
+		);
+		renderProjects(
+			'[data-projects-work]',
+			all.filter(function (p) {
+				return p.group === 'work';
+			})
+		);
+
+		// Count comes from the data so the link text can't drift out of date.
+		var count = $('[data-projects-count]');
+		if (count) count.textContent = String(all.length);
 	}
 
 	function renderAwards() {
@@ -605,7 +641,7 @@
 	renderWork();
 	renderEducation();
 	renderSkills();
-	renderProjects();
+	renderAllProjectGrids();
 	renderAwards();
 	renderContact();
 	renderPosts();

@@ -156,6 +156,18 @@ ul {
 	min-height: 0;
 }
 
+/*
+ * The gap has to sit on the element that directly holds the cards.
+ * .section-stack only spaces the <h2> from this container, so without a gap
+ * here the resume rows stack flush against each other and an expanded
+ * description runs into the next row.
+ */
+.resume-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
 .section-title {
 	font-size: 1.25rem;
 	font-weight: 700;
@@ -434,6 +446,9 @@ ul {
 	flex-direction: column;
 	height: 100%;
 	overflow: hidden;
+	/* Single source of bottom spacing, so it stays even whether or not a card
+	   has a links row. */
+	padding-bottom: 0.75rem;
 	border: 1px solid hsl(var(--border));
 	border-radius: var(--radius);
 	background-color: hsl(var(--card));
@@ -481,7 +496,7 @@ ul {
 	display: flex;
 	flex-direction: column;
 	gap: 0.25rem;
-	padding: 0.25rem 0.5rem 0;
+	padding: 0.625rem 0.625rem 0;
 }
 
 .project-card__title {
@@ -542,19 +557,24 @@ ul {
 	}
 }
 
+/*
+ * No `margin-top: auto` here. Cards stretch to the tallest in their grid row,
+ * so pushing the tags to the bottom edge opened a gap in the middle of every
+ * shorter card. Content now flows straight down and the slack collects at the
+ * bottom, where it reads as padding rather than as a hole.
+ */
 .project-card__tags {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.25rem;
-	margin-top: auto;
-	padding: 0.5rem 0.5rem 0;
+	padding: 0.625rem 0.625rem 0;
 }
 
 .project-card__links {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.25rem;
-	padding: 0.5rem;
+	padding: 0.5rem 0.625rem 0;
 }
 
 .project-card__links .badge {
@@ -565,6 +585,35 @@ ul {
 .project-card__links svg {
 	width: 0.75rem;
 	height: 0.75rem;
+}
+
+/* "View all N projects" link under the featured grid. */
+.section-link {
+	display: flex;
+	justify-content: center;
+}
+
+.section-link a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+	font-size: 0.875rem;
+	color: hsl(var(--muted-foreground));
+	transition: color 150ms;
+}
+
+.section-link a:hover {
+	color: hsl(var(--foreground));
+}
+
+.section-link svg {
+	width: 1rem;
+	height: 1rem;
+	transition: transform 200ms ease-out;
+}
+
+.section-link a:hover svg {
+	transform: translateX(2px);
 }
 
 /* ==========================================================================
@@ -903,6 +952,28 @@ ul {
 
 .blog-title {
 	margin-bottom: 2rem;
+	font-size: 1.5rem;
+	font-weight: 500;
+	letter-spacing: -0.03em;
+}
+
+/*
+ * Secondary-page header. align-items keeps the back link from stretching to
+ * full width as a flex child, and the back link's own bottom margin is dropped
+ * in favour of this container's gap.
+ */
+.page-header {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+}
+
+.page-header .back-link {
+	margin-bottom: 0.5rem;
+}
+
+.page-title {
 	font-size: 1.5rem;
 	font-weight: 500;
 	letter-spacing: -0.03em;
