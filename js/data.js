@@ -317,7 +317,7 @@ window.DATA = {
 		{
 			title: 'Employee Hub',
 			href: 'https://hub.tigergraphics.com.ph/',
-			dates: '2020 - 2021',
+			dates: '2020 - Present',
 			active: true,
 			featured: true,
 			group: 'work',
