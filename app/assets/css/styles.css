@@ -739,6 +739,23 @@ ul {
 	height: 18px;
 }
 
+/*
+ * Social icons ship as light/dark pairs. Both are rendered and one is hidden,
+ * rather than rewriting `src` from JS after paint as the old main.js did — the
+ * correct icon is then already in place on first paint and after SSR.
+ */
+.social-icon--dark {
+	display: none;
+}
+
+.dark .social-icon--light {
+	display: none;
+}
+
+.dark .social-icon--dark {
+	display: inline;
+}
+
 .dock__separator {
 	width: 1px;
 	align-self: stretch;
