@@ -22,6 +22,12 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
+          # Must stay >= 22.5, which is where node:sqlite landed. Nuxt Content
+          # is configured to use it (sqliteConnector: 'native' in nuxt.config).
+          # On anything older it falls back to better-sqlite3 and stops on an
+          # interactive install prompt, which fails the build in a confusing
+          # way: the generate step still exits 0, writes nothing, and the error
+          # surfaces two steps later as a tar "No such file or directory".
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
