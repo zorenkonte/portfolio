@@ -30,6 +30,13 @@ export default defineNuxtConfig({
 
 	css: ['~/assets/css/styles.css'],
 
+	content: {
+		// Use node:sqlite instead of better-sqlite3. Without this, @nuxt/content
+		// stops and prompts to install better-sqlite3, which in CI is an
+		// interactive prompt nobody can answer, so the build just fails.
+		experimental: { sqliteConnector: 'native' }
+	},
+
 	runtimeConfig: {
 		public: {
 			// Absolute origin *including* any base path, for og:url, canonical
