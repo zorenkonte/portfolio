@@ -17,8 +17,6 @@ const themeScript = `(function(){
 	}
 })()`;
 
-const baseURL = '/portfolio/';
-
 export default defineNuxtConfig({
 	compatibilityDate: '2025-07-15',
 	devtools: { enabled: true },
@@ -28,14 +26,13 @@ export default defineNuxtConfig({
 
 	runtimeConfig: {
 		public: {
-			// Absolute origin, for og:url / canonical / RSS. baseURL is relative
-			// and can't be used where a full URL is required.
-			siteUrl: 'https://zorenkonte.github.io/portfolio'
+			// Absolute origin, for og:url / canonical / RSS, which cannot use a
+			// relative path. Override in CI with NUXT_PUBLIC_SITE_URL.
+			siteUrl: 'https://zorenkonte.github.io'
 		}
 	},
 
 	app: {
-		baseURL,
 		head: {
 			// No `class` here on purpose. `<html class>` is owned entirely by
 			// server/plugins/html-class.ts + the inline script above; if the head
@@ -43,13 +40,13 @@ export default defineNuxtConfig({
 			// hydration and undo the pre-paint theme choice.
 			htmlAttrs: { lang: 'en' },
 			link: [
-				{ rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` },
+				{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
 				{ rel: 'stylesheet', href: 'https://rsms.me/inter/inter.css' },
 				{
 					rel: 'alternate',
 					type: 'application/rss+xml',
 					title: 'Renzo Bringino — Blog',
-					href: `${baseURL}rss.xml`
+					href: '/rss.xml'
 				}
 			],
 			script: [{ innerHTML: themeScript, tagPosition: 'head' }],
