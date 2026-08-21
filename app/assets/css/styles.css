@@ -739,6 +739,22 @@ ul {
 	height: 18px;
 }
 
+/*
+ * Social icons ship as light/dark pairs. Both render and one is hidden, so the
+ * correct icon is in place on first paint rather than swapped in by JS after.
+ */
+.social-icon--dark {
+	display: none;
+}
+
+.dark .social-icon--light {
+	display: none;
+}
+
+.dark .social-icon--dark {
+	display: inline;
+}
+
 .dock__separator {
 	width: 1px;
 	align-self: stretch;
@@ -773,11 +789,13 @@ ul {
    Tooltip
    ========================================================================== */
 
+/*
+ * Placement is handled by Reka, which portals the tooltip to the body and sets
+ * position/transform inline — hence no positioning here. It also mounts the
+ * element only while open, so the reveal is a keyframe rather than a
+ * transition, which would have nothing to animate from.
+ */
 .tooltip {
-	position: absolute;
-	bottom: calc(100% + 0.5rem);
-	left: 50%;
-	transform: translateX(-50%) translateY(4px);
 	z-index: 60;
 	padding: 0.25rem 0.625rem;
 	border-radius: var(--radius-sm);
@@ -786,16 +804,15 @@ ul {
 	color: hsl(var(--tooltip-foreground));
 	font-size: 0.75rem;
 	white-space: nowrap;
-	opacity: 0;
-	visibility: hidden;
 	pointer-events: none;
-	transition: opacity 150ms ease-out, transform 150ms ease-out, visibility 150ms;
+	animation: tooltip-in 150ms ease-out;
 }
 
-.dock__item[data-tooltip-open='true'] .tooltip {
-	opacity: 1;
-	visibility: visible;
-	transform: translateX(-50%) translateY(0);
+@keyframes tooltip-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
 }
 
 /* ==========================================================================
@@ -840,6 +857,7 @@ ul {
 	.theme-toggle__moon,
 	.tooltip {
 		transition-duration: 1ms;
+		animation-duration: 1ms;
 	}
 }
 

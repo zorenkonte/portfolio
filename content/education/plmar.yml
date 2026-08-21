@@ -1,0 +1,7 @@
+order: 1
+school: Pamantasan ng Lungsod ng Marikina
+degree: Bachelor of Science in Information Technology
+logo: assets/logos/plmar.png
+# Quoted: bare 2015 parses as a YAML integer and fails the string schema.
+start: '2015'
+end: '2019'

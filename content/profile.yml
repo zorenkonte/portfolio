@@ -1,0 +1,44 @@
+name: Renzo Bringino
+initials: RB
+firstName: Renzo
+role: Software Developer
+# DiceBear "Notionists" avatar by Zoish (CC0 1.0), seed "zorenkonte", saved
+# locally so the site makes no request to dicebear.com at runtime:
+#   curl -o public/assets/avatar.svg "https://api.dicebear.com/10.x/notionists/svg?seed=YOUR-SEED"
+avatar: assets/avatar.svg
+description: >-
+  Full stack developer with 7 years of experience building responsive websites
+  and complex web applications.
+email: bringino.renzo36@gmail.com
+
+skills:
+  - PostgreSQL
+  - HTML/CSS/JavaScript
+  - TypeScript
+  - Java
+  - Kotlin
+  - Go
+  - C#
+  - PHP
+  - VueJS Framework
+  - Laravel Framework
+  - Spring Boot Framework
+  - Git/GitHub
+  - MySQL Database
+
+socials:
+  - name: GitHub
+    url: https://github.com/zorenkonte
+    icon: assets/icons/github.svg
+    darkIcon: assets/icons/github-dark.svg
+    navbar: true
+  - name: LinkedIn
+    url: https://linkedin.com/in/zorenkonte
+    icon: assets/icons/linkedin.svg
+    darkIcon: assets/icons/linkedin-dark.svg
+    navbar: true
+  - name: Send Email
+    url: mailto:bringino.renzo36@gmail.com
+    icon: assets/icons/gmail.svg
+    darkIcon: assets/icons/gmail-dark.svg
+    navbar: true
