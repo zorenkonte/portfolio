@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const BLUR_FADE_DELAY = 0.04;
 
-const { data: profile } = await useAsyncData('profile', () => queryCollection('profile').first());
+const { data: profile } = await useProfile();
 const { data: about } = await useAsyncData('about', () => queryCollection('about').first());
 const { data: work } = await useAsyncData('work', () =>
 	queryCollection('work').order('order', 'DESC').all()

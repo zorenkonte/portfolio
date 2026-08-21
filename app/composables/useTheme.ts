@@ -1,8 +1,8 @@
 /*
- * Theme toggle. `<html class="dark">` is set pre-paint by the inline script in
- * nuxt.config.ts, so there is deliberately no reactive state mirroring it here:
- * reading localStorage during setup would render one thing on the server and
- * another on the client. The sun/moon crossfade is driven by CSS off `.dark`.
+ * No reactive mirror of the theme: `<html class="dark">` is set pre-paint by the
+ * inline script in nuxt.config.ts, and reading localStorage during setup would
+ * render one thing on the server and another on the client. The sun/moon
+ * crossfade is driven by CSS off `.dark`.
  */
 export function useTheme() {
 	function toggle() {

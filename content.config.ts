@@ -1,15 +1,12 @@
 import { defineCollection, defineContentConfig, z } from '@nuxt/content';
 
 /*
- * Everything that used to live in window.DATA / window.POSTS.
+ * Anything with a prose body is a `page` collection (the body is parsed to an
+ * AST and rendered with <ContentRenderer>); flat records with no prose are
+ * `data` collections in YAML.
  *
- * Rule of thumb: anything with a prose body is a `page` collection (the body is
- * parsed to an AST and rendered with <ContentRenderer>); flat records with no
- * prose are `data` collections in YAML.
- *
- * `order` is explicit rather than derived. The old site relied on array order in
- * js/data.js, and `dates` is free text ("Jul 2026 - Present", "2020 - Present"),
- * so there is nothing sortable to fall back on. Higher `order` sorts first.
+ * `order` is explicit because `dates` is free text ("Jul 2026 - Present") and
+ * cannot be sorted. Higher `order` sorts first.
  */
 
 const linkSchema = z.object({
@@ -29,7 +26,7 @@ export default defineContentConfig({
 				firstName: z.string(),
 				role: z.string(),
 				avatar: z.string(),
-				// Hero subtitle, <meta description> and social cards, as before.
+				// Hero subtitle, <meta description> and social cards.
 				description: z.string(),
 				email: z.string(),
 				skills: z.array(z.string()),
@@ -87,8 +84,6 @@ export default defineContentConfig({
 				title: z.string(),
 				href: z.string().default(''),
 				dates: z.string(),
-				// The old data used the *absence* of these keys as the signal.
-				// Defaults make that explicit so queries can be plain equality.
 				featured: z.boolean().default(false),
 				group: z.enum(['side', 'work']).default('side'),
 				technologies: z.array(z.string()).default([]),
@@ -113,7 +108,7 @@ export default defineContentConfig({
 
 		posts: defineCollection({
 			type: 'page',
-			// prefix maps content/posts/foo.md onto the /blog/foo route, so
+			// prefix maps content/posts/foo.md onto the /blog/foo route so
 			// queryCollection('posts').path(route.path) matches directly.
 			source: { include: 'posts/**/*.md', prefix: '/blog' },
 			schema: z.object({

@@ -13,7 +13,6 @@ defineProps<{ project: ProjectsCollectionItem }>();
 			:rel="project.href ? 'noopener' : undefined"
 		>
 			<img v-if="project.image" :src="asset(project.image)" :alt="project.title">
-			<!-- Stand-in for the original template's video thumbnail. -->
 			<div v-else class="project-card__placeholder">
 				<span>{{ project.title.charAt(0).toUpperCase() }}</span>
 			</div>

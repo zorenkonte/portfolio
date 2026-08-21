@@ -1,15 +1,11 @@
 <script setup lang="ts">
 import type { IconName } from '~/utils/icons';
 
-/*
- * The floating dock: navigation, socials, theme toggle — plus the macOS-style
- * magnification, ported from initDock() in the old js/main.js.
- */
 const props = defineProps<{
 	socials: { name: string; url: string; icon: string; darkIcon: string; navbar: boolean }[];
 }>();
 
-// Site chrome rather than content, so this stays in code instead of a collection.
+// Site chrome rather than content, so it stays in code instead of a collection.
 const NAV: { to: string; icon: IconName; label: string }[] = [
 	{ to: '/', icon: 'home', label: 'Home' },
 	{ to: '/blog', icon: 'notebook', label: 'Blog' },
@@ -54,8 +50,8 @@ onMounted(() => {
 		});
 	}
 
-	// Eased approach toward the target, which reads closer to the spring in the
-	// original than a plain CSS width transition does.
+	// Eased approach toward the target: closer to a spring than a CSS width
+	// transition, which cannot retarget mid-flight.
 	function tick() {
 		let settled = true;
 		items.forEach((item, i) => {
@@ -94,49 +90,46 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-	// Without this the rAF loop outlives the component.
 	if (frame != null) cancelAnimationFrame(frame);
 	teardown?.();
 });
 </script>
 
 <template>
-	<div class="dock-wrap">
-		<nav ref="dock" class="dock" aria-label="Site navigation and social links">
-			<DockItem v-for="item in NAV" :key="item.to" :label="item.label">
-				<NuxtLink class="dock__btn" :to="item.to" :aria-label="item.label">
-					<SvgIcon :name="item.icon" />
-				</NuxtLink>
-			</DockItem>
+	<TooltipProvider :delay-duration="300">
+		<div class="dock-wrap">
+			<nav ref="dock" class="dock" aria-label="Site navigation and social links">
+				<DockItem v-for="item in NAV" :key="item.to" :label="item.label">
+					<NuxtLink class="dock__btn" :to="item.to" :aria-label="item.label">
+						<SvgIcon :name="item.icon" />
+					</NuxtLink>
+				</DockItem>
 
-			<div class="dock__separator" />
+				<div class="dock__separator" />
 
-			<DockItem v-for="social in navSocials" :key="social.url" :label="social.name">
-				<a
-					class="dock__btn"
-					:href="social.url"
-					:aria-label="social.name"
-					target="_blank"
-					rel="noopener"
-				>
-					<!--
-						Two images swapped by CSS rather than one whose src is rewritten
-						in JS, so the right icon is already correct at first paint.
-					-->
-					<img class="social-icon social-icon--light" :src="asset(social.icon)" alt="">
-					<img class="social-icon social-icon--dark" :src="asset(social.darkIcon)" alt="">
-				</a>
-			</DockItem>
+				<DockItem v-for="social in navSocials" :key="social.url" :label="social.name">
+					<a
+						class="dock__btn"
+						:href="social.url"
+						:aria-label="social.name"
+						target="_blank"
+						rel="noopener"
+					>
+						<img class="social-icon social-icon--light" :src="asset(social.icon)" alt="">
+						<img class="social-icon social-icon--dark" :src="asset(social.darkIcon)" alt="">
+					</a>
+				</DockItem>
 
-			<div class="dock__separator" />
+				<div class="dock__separator" />
 
-			<DockItem label="Theme">
-				<button class="dock__btn" type="button" @click="toggle">
-					<SvgIcon name="sun" class="theme-toggle__sun" />
-					<SvgIcon name="moon" class="theme-toggle__moon" />
-					<span class="sr-only">Toggle theme</span>
-				</button>
-			</DockItem>
-		</nav>
-	</div>
+				<DockItem label="Theme">
+					<button class="dock__btn" type="button" @click="toggle">
+						<SvgIcon name="sun" class="theme-toggle__sun" />
+						<SvgIcon name="moon" class="theme-toggle__moon" />
+						<span class="sr-only">Toggle theme</span>
+					</button>
+				</DockItem>
+			</nav>
+		</div>
+	</TooltipProvider>
 </template>

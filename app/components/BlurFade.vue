@@ -1,12 +1,7 @@
 <script setup lang="ts">
 /*
- * Scroll-in reveal. Replaces initBlurFade() in the old js/main.js, which
- * queried every .blur-fade on the page once at boot — that doesn't survive
- * client-side routing, so each element now observes itself.
- *
  * The reveal is decoration, not content: if the observer is unavailable or
- * motion is unwelcome, show the element immediately. Reduced motion is also
- * handled in CSS, so this only saves the observer work.
+ * motion is unwelcome, show the element immediately.
  */
 withDefaults(defineProps<{ delay?: number; fullHeight?: boolean }>(), {
 	delay: 0.04,
@@ -29,7 +24,7 @@ onMounted(() => {
 			for (const entry of entries) {
 				if (!entry.isIntersecting) continue;
 				visible.value = true;
-				observer?.unobserve(entry.target); // reveal once, like the original
+				observer?.unobserve(entry.target);
 			}
 		},
 		{ rootMargin: '-20px' }

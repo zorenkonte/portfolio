@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /*
- * Image when there is one, otherwise a letter. Falls back to the letter if the
- * image fails to load, same as fillAvatar() did in the old js/main.js.
+ * Not Reka's Avatar: that one resolves the image on the client and ships it
+ * `display: none` from the server, so logos would be missing from the
+ * prerendered HTML and absent entirely without JS.
  */
 const props = defineProps<{
 	src?: string;
@@ -17,12 +18,7 @@ const text = computed(() => props.fallback ?? (props.label || '?').charAt(0).toU
 
 <template>
 	<div class="avatar" :class="variant && `avatar--${variant}`">
-		<img
-			v-if="src && !failed"
-			:src="asset(src)"
-			:alt="label || ''"
-			@error="failed = true"
-		>
+		<img v-if="src && !failed" :src="asset(src)" :alt="label || ''" @error="failed = true">
 		<span v-else class="avatar__fallback">{{ text }}</span>
 	</div>
 </template>

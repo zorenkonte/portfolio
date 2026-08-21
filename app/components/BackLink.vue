@@ -4,7 +4,6 @@ defineProps<{ to: string }>();
 
 <template>
 	<NuxtLink class="back-link" :to="to">
-		<!-- Rotated 180° by .back-link svg, so this is the same chevron as elsewhere. -->
 		<svg
 			viewBox="0 0 24 24"
 			fill="none"

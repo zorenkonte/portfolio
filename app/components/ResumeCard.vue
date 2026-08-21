@@ -1,8 +1,11 @@
 <script setup lang="ts">
 /*
- * Shared by Work, Education and Awards — the same card the #tpl-resume-card
- * template produced. Rows with no description (education, awards) render as
+ * Shared by Work, Education and Awards. Rows with no description render
  * non-expandable: no chevron, no collapsible region, disabled trigger.
+ *
+ * force-mount keeps the content in the DOM so its height can be measured, and
+ * the height is released to `auto` once open so a resize or font swap cannot
+ * clip the text.
  */
 defineProps<{
 	company: string;
@@ -20,15 +23,13 @@ const QUART_OUT = 'cubic-bezier(0.165, 0.84, 0.44, 1)';
 const EXPAND_MS = 700;
 
 const expanded = ref(false);
-const region = useTemplateRef<HTMLElement>('region');
+// Reka renders a component here, so unwrap to the element it owns.
+const region = useTemplateRef<{ $el: HTMLElement }>('region');
 let releaseTimer: ReturnType<typeof setTimeout> | undefined;
 
-function toggle() {
-	const el = region.value;
+function animate(expanding: boolean) {
+	const el = region.value?.$el;
 	if (!el) return;
-
-	const expanding = !expanded.value;
-	expanded.value = expanding;
 
 	clearTimeout(releaseTimer);
 
@@ -41,8 +42,6 @@ function toggle() {
 
 	if (expanding) {
 		el.style.height = `${el.scrollHeight}px`;
-		// Release the fixed height once open so reflow (resize, font swap)
-		// doesn't clip the content.
 		releaseTimer = setTimeout(() => {
 			if (expanded.value) el.style.height = 'auto';
 		}, EXPAND_MS);
@@ -55,24 +54,22 @@ function toggle() {
 	}
 }
 
+watch(expanded, animate);
 onUnmounted(() => clearTimeout(releaseTimer));
 </script>
 
 <template>
 	<div class="resume-card">
 		<AvatarBox variant="logo" :src="logo" :label="company" />
-		<div class="resume-card__body">
-			<!--
-				The trigger holds only phrasing content; the description (which may
-				contain a <ul>) is a sibling, not a child.
-			-->
-			<button
-				class="resume-card__trigger"
-				type="button"
-				:disabled="!expandable"
-				:aria-expanded="expandable ? String(expanded) : undefined"
-				@click="toggle"
-			>
+		<CollapsibleRoot
+			v-model:open="expanded"
+			as="div"
+			class="resume-card__body"
+			:disabled="!expandable"
+		>
+			<!-- Phrasing content only: the description may contain a <ul>, so it is
+				a sibling of the trigger rather than a child. -->
+			<CollapsibleTrigger class="resume-card__trigger" :disabled="!expandable">
 				<span class="resume-card__top">
 					<span class="resume-card__company">
 						<span>{{ company }}</span>
@@ -87,12 +84,12 @@ onUnmounted(() => clearTimeout(releaseTimer));
 				</span>
 				<span v-if="role" class="resume-card__role">{{ role }}</span>
 				<span v-if="subtitle" class="resume-card__subtitle">{{ subtitle }}</span>
-			</button>
-			<div v-if="expandable" ref="region" class="resume-card__desc">
+			</CollapsibleTrigger>
+			<CollapsibleContent v-if="expandable" ref="region" force-mount class="resume-card__desc">
 				<div class="resume-card__desc-inner prose">
 					<slot />
 				</div>
-			</div>
-		</div>
+			</CollapsibleContent>
+		</CollapsibleRoot>
 	</div>
 </template>

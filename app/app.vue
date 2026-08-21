@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data: profile } = await useAsyncData('profile', () => queryCollection('profile').first());
+const { data: profile } = await useProfile();
 
 const { siteUrl } = useRuntimeConfig().public;
 
