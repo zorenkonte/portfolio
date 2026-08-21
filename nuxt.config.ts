@@ -13,6 +13,16 @@ const themeScript = `(function(){
 	}
 })()`;
 
+/*
+ * Where the site is mounted. Root locally and on a custom domain, /portfolio/
+ * on GitHub project pages. Set by the deploy workflow, never committed as a
+ * literal — a hardcoded value would break `pnpm dev`.
+ *
+ * Nuxt resolves app.baseURL from this same variable; it is read here only to
+ * build the absolute hrefs below, which the head manager does not prefix.
+ */
+const baseURL = process.env.NUXT_APP_BASE_URL || '/';
+
 export default defineNuxtConfig({
 	compatibilityDate: '2025-07-15',
 	devtools: { enabled: true },
@@ -22,24 +32,25 @@ export default defineNuxtConfig({
 
 	runtimeConfig: {
 		public: {
-			// og:url, canonical and RSS need an absolute origin. Override with
-			// NUXT_PUBLIC_SITE_URL.
-			siteUrl: 'https://zorenkonte.github.io'
+			// Absolute origin *including* any base path, for og:url, canonical
+			// and RSS. Set by the deploy workflow; this default is for dev.
+			siteUrl: 'http://localhost:3000'
 		}
 	},
 
 	app: {
+		baseURL,
 		head: {
 			// `class` is owned by server/plugins/html-class.ts and the script below.
 			htmlAttrs: { lang: 'en' },
 			link: [
-				{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+				{ rel: 'icon', type: 'image/svg+xml', href: `${baseURL}favicon.svg` },
 				{ rel: 'stylesheet', href: 'https://rsms.me/inter/inter.css' },
 				{
 					rel: 'alternate',
 					type: 'application/rss+xml',
 					title: 'Renzo Bringino — Blog',
-					href: '/rss.xml'
+					href: `${baseURL}rss.xml`
 				}
 			],
 			script: [{ innerHTML: themeScript, tagPosition: 'head' }],
