@@ -26,7 +26,17 @@ const baseURL = process.env.NUXT_APP_BASE_URL || '/';
 export default defineNuxtConfig({
 	compatibilityDate: '2025-07-15',
 	devtools: { enabled: true },
-	modules: ['@nuxt/content', 'reka-ui/nuxt'],
+	modules: ['@nuxt/content', 'reka-ui/nuxt', 'nuxt-studio'],
+
+	/*
+	 * Studio is a dev-time editor here. Its publish flow needs server routes for
+	 * OAuth, and a prerendered site has nowhere to run them; left on, it also
+	 * throws during `nuxt generate` because it demands a repository and auth
+	 * config. Dev mode writes straight to content/ and needs none of that.
+	 */
+	$production: {
+		studio: false
+	},
 
 	css: ['~/assets/css/styles.css'],
 
