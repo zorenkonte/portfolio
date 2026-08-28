@@ -161,9 +161,8 @@ useSeoMeta({ title: '', ogTitle: () => profile.value?.name });
 				<BlurFade><h2 class="section-title">Awards</h2></BlurFade>
 				<div class="resume-list">
 					<!--
-						Awards reuse the resume card so one award doesn't read as a section
-						that failed to load. The citation goes in the subtitle slot rather
-						than behind a click, since it is one sentence.
+						The citation goes in the subtitle slot rather than behind a click,
+						since it is one sentence.
 					-->
 					<BlurFade
 						v-for="(award, index) in awards"
